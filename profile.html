@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Double A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
+    <!-- Fixed Header -->
+    <header class="profile-header">
+        <nav class="nav-container">
+            <div class="logo">
+<a href="https://ibb.co/fG1HHBzF"><img src="https://i.ibb.co/Z1LxxtpX/logooo.png" alt="logooo" border="0" /></a>            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="index.html#services" class="nav-link">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Services</span>
+                </a>
+                <a href="#projects" class="nav-link">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Projects</span>
+                </a>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Profile Section -->
+    <main class="profile-main">
+        <div class="profile-container">
+            <!-- Sidebar -->
+            <aside class="profile-sidebar">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="assets/user-avatar.jpg" alt="User Avatar" id="userAvatar" onerror="this.src='https://i.ibb.co/Z1LxxtpX/logooo.png'">
+                        <div class="online-status"></div>
+                    </div>
+                    <h2 id="userName">John Doe</h2>
+                    <p id="userEmail">john.doe@example.com</p>
+                    <div class="user-badge">
+                        <i class="fas fa-crown"></i>
+                        Premium Member
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#overview" class="nav-item active" data-tab="overview">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#projects" class="nav-item" data-tab="projects">
+                        <i class="fas fa-briefcase"></i>
+                        <span>My Projects</span>
+                        <span class="nav-badge" id="projectsCount">2</span>
+                    </a>
+                    <a href="#billing" class="nav-item" data-tab="billing">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Billing</span>
+                    </a>
+                    <a href="#settings" class="nav-item" data-tab="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#support" class="nav-item" data-tab="support">
+                        <i class="fas fa-headset"></i>
+                        <span>Support</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalSpent">$798</div>
+                        <div class="stat-label">Total Spent</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeProjects">1</div>
+                        <div class="stat-label">Active Projects</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="profile-content">
+                <!-- Overview Tab -->
+                <div class="tab-content active" id="overview">
+                    <div class="content-header">
+                        <h1>Dashboard Overview</h1>
+                        <p>Welcome back! Here's what's happening with your projects.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Completed Projects</h3>
+                                <div class="stat-number" id="completedProjects">1</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>In Progress</h3>
+                                <div class="stat-number" id="inProgressProjects">1</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Pending</h3>
+                                <div class="stat-number" id="pendingProjects">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon info">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Success Rate</h3>
+                                <div class="stat-number" id="successRate">100%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-projects">
+                        <h2>Recent Projects</h2>
+                        <div class="projects-list" id="recentProjectsList">
+                            <!-- Projects will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Tab -->
+                <div class="tab-content" id="projects">
+                    <div class="content-header">
+                        <h1>My Projects</h1>
+                        <p>Manage and track all your projects in one place.</p>
+                    </div>
+
+                    <div class="projects-grid" id="projectsGrid">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Billing Tab -->
+                <div class="tab-content" id="billing">
+                    <div class="content-header">
+                        <h1>Billing & Payments</h1>
+                        <p>Manage your billing information and payment history.</p>
+                    </div>
+
+                    <div class="billing-content">
+                        <div class="billing-card">
+                            <h3>Payment Methods</h3>
+                            <div class="payment-methods">
+                                <div class="payment-method">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <div class="payment-info">
+                                        <h4>Visa ending in 4242</h4>
+                                        <p>Expires 12/2025</p>
+                                    </div>
+                                    <button class="btn-edit">Edit</button>
+                                </div>
+                            </div>
+                            <button class="btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Add Payment Method
+                            </button>
+                        </div>
+
+                        <div class="billing-card">
+                            <h3>Billing History</h3>
+                            <div class="billing-history" id="billingHistory">
+                                <!-- Billing history will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content" id="settings">
+                    <div class="content-header">
+                        <h1>Account Settings</h1>
+                        <p>Manage your account preferences and settings.</p>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <div class="setting-group">
+                            <h3>Profile Information</h3>
+                            <div class="setting-item">
+                                <label>Full Name</label>
+                                <input type="text" id="settingsName" value="John Doe">
+                            </div>
+                            <div class="setting-item">
+                                <label>Email Address</label>
+                                <input type="email" id="settingsEmail" value="john.doe@example.com">
+                            </div>
+                            <button class="btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Tab -->
+                <div class="tab-content" id="support">
+                    <div class="content-header">
+                        <h1>Support Center</h1>
+                        <p>Get help and support for your projects.</p>
+                    </div>
+                    
+                    <div class="support-content">
+                        <div class="support-card">
+                            <i class="fas fa-headset"></i>
+                            <h3>24/7 Customer Support</h3>
+                            <p>Our support team is available around the clock to help you with any issues.</p>
+                            <button class="btn-primary">Contact Support</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="particles.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>
